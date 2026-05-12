@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SciRead</title>
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">SciRead</div>
+    <div class="drop-hint" id="drop-hint">Drop a scientific PDF to begin</div>
+    <label class="btn-upload">
+      Open PDF
+      <input type="file" id="file-input" accept=".pdf" hidden />
+    </label>
+  </header>
+
+  <div id="drop-overlay" class="drop-overlay hidden">
+    <div class="drop-message">Drop PDF here</div>
+  </div>
+
+  <main id="app">
+    <div class="empty-state" id="empty-state">
+      <div class="empty-icon">📄</div>
+      <h1>Scientific papers, made readable</h1>
+      <p>Drop a PDF or click <strong>Open PDF</strong> to extract clean, ordered text alongside figures.</p>
+    </div>
+
+    <div class="reader hidden" id="reader">
+      <div class="status-bar" id="status-bar">
+        <span id="status-text">Processing…</span>
+        <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+        <span class="ocr-badge hidden" id="ocr-badge">OCR active</span>
+      </div>
+
+      <div class="columns" id="columns">
+        <div class="col-text" id="col-text">
+          <div class="col-label">Text</div>
+          <div id="text-content"></div>
+        </div>
+        <div class="col-divider"></div>
+        <div class="col-figures" id="col-figures">
+          <div class="col-label">Figures</div>
+          <div id="figures-content"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Tesseract.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.4/tesseract.min.js"></script>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
